@@ -1,0 +1,490 @@
+/* Global app styles and overrides */
+html, body, #root {
+  height: 100%;
+}
+
+/* Global input look: light teal bg + subtle violet focus */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+input[type="datetime-local"],
+select,
+textarea,
+.form-control,
+.form-select {
+  background: rgba(46, 233, 198, 0.10) !important; /* light teal */
+  border: 1px solid rgba(46, 233, 198, 0.35) !important;
+  color: #ffffff !important; /* input text white globally */
+  border-radius: 10px !important;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder,
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.75) !important; /* light placeholder to match white text */
+}
+
+/* Auth pages (login/register): force white input text/placeholder */
+.auth-page .form-control,
+.auth-page .form-select { color: #ffffff !important; }
+.auth-page .form-control::placeholder { color: rgba(255,255,255,0.8) !important; }
+
+input:focus,
+select:focus,
+textarea:focus,
+.form-control:focus,
+.form-select:focus {
+  outline: none !important;
+  border-color: rgba(176, 115, 255, 0.55) !important; /* violet */
+  box-shadow: 0 0 0 4px rgba(176, 115, 255, 0.20) !important; /* subtle violet radius */
+  background: rgba(46, 233, 198, 0.14) !important;
+}
+
+/* Dropdowns: selected value and options in white */
+select, .form-select { color: #ffffff !important; }
+select option, .form-select option { color: #ffffff !important; background-color: rgba(8,26,29,0.95); }
+
+/* Custom modal backdrop for in-app popups */
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 1050;
+}
+
+/* Themed modal (reschedule) */
+.app-bg .modal-content {
+  background: linear-gradient(180deg, rgba(8,26,29,0.70), rgba(8,26,29,0.50));
+  border: 1px solid rgba(46,233,198,0.35);
+  color: #eafaf6;
+  box-shadow: 0 18px 38px rgba(0,0,0,0.45);
+}
+.app-bg .modal-header,
+.app-bg .modal-footer { border-color: rgba(46,233,198,0.25); }
+.app-bg .modal-title { color: #2ee9c6; font-weight: 800; }
+.app-bg .modal-body label { color: #eafaf6; }
+.app-bg .modal-body .text-muted { color: rgba(234,250,246,0.80) !important; }
+.app-bg .modal-content .btn-close { filter: invert(1) grayscale(100%); opacity: 0.9; }
+
+/* Login/Register cards: teal glass, matching body bg on non-dashboard pages */
+.app-bg .card {
+  background: linear-gradient(180deg, rgba(8,26,29,0.65), rgba(8,26,29,0.45));
+  border: 1px solid rgba(46,233,198,0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  color: #eafaf6;
+}
+.app-bg .card .card-header { 
+  background: transparent; 
+  border-bottom: 1px solid rgba(46,233,198,0.25);
+}
+.app-bg .card .card-header h4,
+.app-bg label,
+.app-bg .card .card-body,
+.app-bg .alert { color: #eafaf6; }
+.app-bg .alert-danger { background: rgba(255,0,0,0.1); border-color: rgba(255,0,0,0.35); }
+.app-bg .alert-success { background: rgba(46,233,198,0.12); border-color: rgba(46,233,198,0.45); }
+
+/* Doctor Availability styles */
+.availability-form { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; row-gap: 20px; }
+.availability-buttons {
+  display: flex;
+  gap: 40px;
+  /* row-gap: 1950px; extra vertical space when wrapping */
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.availability-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 300px;
+  height: 160px;
+  border-radius: 16px;
+  border: 2px solid rgba(255,255,255,0.22);
+  background: rgba(8, 26, 29, 0.35);
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.availability-card .av-icon { font-size: 36px; margin-bottom: 8px; filter: drop-shadow(0 0 8px rgba(255,255,255,0.35)); }
+.availability-card .av-title { font-weight: 800; letter-spacing: 0.2px; }
+.availability-card:hover { transform: translateY(-2px); }
+
+/* Variants */
+.availability-card.yes { border-color: rgba(46, 233, 198, 0.55); box-shadow: 0 0 18px rgba(46,233,198,0.25); }
+.availability-card.no { border-color: rgba(176, 115, 255, 0.55); box-shadow: 0 0 18px rgba(176,115,255,0.25); }
+.availability-card.yes.active, .availability-card.yes:hover { box-shadow: 0 0 30px rgba(46,233,198,0.45); background: rgba(8, 26, 29, 0.45); }
+.availability-card.no.active, .availability-card.no:hover { box-shadow: 0 0 30px rgba(176,115,255,0.45); background: rgba(8, 26, 29, 0.45); }
+
+.current-status { font-weight: 600; color: #eafaf6; }
+.chip {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.chip-yes { background: rgba(46,233,198,0.18); color: #2ee9c6; border: 1px solid rgba(46,233,198,0.5); }
+.chip-no { background: rgba(255,255,255,0.16); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); }
+.navbar .navbar-nav { align-items: center; }
+.navbar .navbar-nav.mx-auto { margin-left: auto !important; margin-right: auto !important; }
+body {
+  background-color: #f8f9fa;
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Dark teal app background for all non-dashboard pages */
+.app-bg {
+  min-height: 100vh;
+  background:
+    radial-gradient(60% 40% at 75% 0%, rgba(46, 233, 198, 0.12) 0%, rgba(0,0,0,0) 60%),
+    linear-gradient(180deg, #0a2326 0%, #062023 100%);
+  color: #eafaf6;
+}
+
+/* Offset content under the floating navbar */
+.under-nav { padding-top: 88px; }
+/* Page-level helper to offset under floating navbar when needed */
+.below-nav { padding-top: 88px; }
+
+.container {
+  max-width: 960px;
+}
+
+/* Center page content wrapper for forms and tables */
+.center-page {
+  min-height: calc(100vh - 140px); /* account for navbar + margins */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Video background styles from Angular UI component */
+.video-container {
+  position: relative;
+  width: 100%;
+  /* Subtract typical navbar height (56px) to avoid page scroll */
+  height: 100vh;
+  overflow: hidden;
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Deep teal vignette with subtle gradient for a cinematic look */
+  background:
+    radial-gradient(80% 60% at 70% 40%, rgba(46, 233, 198, 0.12) 0%, rgba(0,0,0,0) 60%),
+    radial-gradient(70% 50% at 30% 60%, rgba(176, 115, 255, 0.12) 0%, rgba(0,0,0,0) 60%),
+    linear-gradient(180deg, rgba(5, 24, 28, 0.85) 0%, rgba(5, 20, 22, 0.92) 100%);
+}
+
+.content {
+  text-align: center;
+  color: white;
+  animation: fadeIn 2s ease-in-out;
+  max-width: 980px;
+  padding: 0 16px;
+}
+
+.content h1 {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.35);
+}
+
+.content p {
+  font-size: 1.1rem;
+  margin-bottom: 28px;
+  color: rgba(255,255,255,0.9);
+}
+
+@media (min-width: 576px) {
+  .content h1 { font-size: 2.8rem; }
+  .content p { font-size: 1.2rem; }
+}
+@media (min-width: 992px) {
+  .content h1 { font-size: 3.2rem; }
+  .content p { font-size: 1.25rem; }
+}
+
+/* Centered CTA row with consistent rectangular cards */
+.cta-row {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.cta-rect {
+  width: 360px;
+  min-height: 160px;
+  text-align: left;
+}
+@media (max-width: 575.98px) {
+  .cta-rect { width: 90vw; max-width: 480px; }
+}
+
+/* Button theme overrides */
+.btn-primary, .btn-secondary {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  border: none;
+  transition: background-color 0.3s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Use Bootstrap success green as brand primary */
+.btn-primary {
+  background-color: #198754; /* bs-success */
+}
+.btn-primary:hover {
+  background-color: #157347;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(25, 135, 84, 0.25);
+}
+
+.btn-secondary {
+  background-color: #20c997; /* teal-ish secondary */
+}
+.btn-secondary:hover {
+  background-color: #17a589;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(32, 201, 151, 0.25);
+}
+
+/* Links */
+a, .nav-link {
+  color: #198754;
+  position: relative;
+  transition: color 0.2s ease;
+}
+a:hover, .nav-link:hover {
+  color: #157347;
+}
+
+/* Underline hover animation for nav links */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background-color: currentColor;
+  transition: width 0.2s ease;
+}
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+/* Turn off underline animation for selected links */
+.no-underline::after { display: none !important; content: none !important; }
+
+/* Glassy navbar (fixed, fully transparent, sits above video) */
+.navbar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100% - 32px));
+  z-index: 1050;
+  background: rgba(8, 26, 29, 0.20) !important;
+  background-color: rgba(8, 26, 29, 0.20) !important;
+  backdrop-filter: blur(12px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.18) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  padding: 6px 10px;
+}
+.navbar .navbar-brand,
+.navbar .navbar-brand:visited,
+.navbar .nav-link,
+.navbar .nav-link:visited,
+.navbar .btn-logout,
+.navbar .btn-logout:visited {
+  color: #ffffff !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0.35rem 0.75rem;
+  margin-right: 0.25rem;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active,
+.navbar .btn-logout:hover,
+.navbar .btn-logout.active {
+  color: #ffffff !important;
+  background: rgba(255,255,255,0.08) !important;
+  border-radius: 10px !important;
+}
+.cta-card .cta-title { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.2px; }
+.cta-card .cta-sub { opacity: 0.92; font-size: 0.98rem; }
+
+/* Teal variant used by .cta-alt */
+.cta-card.cta-alt {
+  border-color: rgba(46, 233, 198, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(46, 233, 198, 0.25) inset,
+    0 0 24px rgba(46, 233, 198, 0.35),
+    0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.cta-card.cta-alt:hover {
+  box-shadow:
+    0 0 0 1px rgba(46, 233, 198, 0.35) inset,
+    0 0 38px rgba(46, 233, 198, 0.55),
+    0 16px 34px rgba(0, 0, 0, 0.45);
+}
+.cta-card.cta-alt .cta-icon {
+  filter: drop-shadow(0 0 8px rgba(46, 233, 198, 0.55));
+}
+
+/* Appointment cards */
+.appt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+.appt-card {
+  border: 1px solid rgba(46,233,198,0.35);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(8,26,29,0.55), rgba(8,26,29,0.35));
+  padding: 14px 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  color: #eafaf6;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.appt-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(176,115,255,0.55);
+  box-shadow:
+    0 0 0 1px rgba(176,115,255,0.25) inset,
+    0 0 28px rgba(176,115,255,0.45),
+    0 12px 24px rgba(0,0,0,0.35);
+}
+.appt-card.appt-past {
+  border-color: rgba(46, 233, 198, 0.65);
+  box-shadow:
+    0 0 0 1px rgba(46, 233, 198, 0.25) inset,
+    0 0 22px rgba(46, 233, 198, 0.45),
+    0 10px 22px rgba(0,0,0,0.30);
+}
+.appt-card.appt-today {
+  border-color: rgba(120, 90, 255, 0.65);
+  box-shadow:
+    0 0 0 1px rgba(120, 90, 255, 0.25) inset,
+    0 0 22px rgba(120, 90, 255, 0.50),
+    0 10px 22px rgba(0,0,0,0.30);
+}
+.appt-card .appt-title { font-weight: 700; color: #2ee9c6; margin-bottom: 6px; }
+.appt-card .appt-line { margin: 2px 0; color: #eafaf6; opacity: 0.92; }
+.appt-card .appt-status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(46,233,198,0.18);
+  color: #2ee9c6;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 992px) {
+  .cta-row {
+    display: flex;
+    gap: 22px;
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+  .cta-rect {
+    width: 360px;
+    min-height: 160px;
+    text-align: left;
+  }
+}
+
+.cta-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 22px 22px;
+  border-radius: 16px;
+  background: rgba(8, 26, 29, 0.45);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  border: 2px solid rgba(176, 115, 255, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(176, 115, 255, 0.25) inset,
+    0 0 24px rgba(176, 115, 255, 0.35),
+    0 10px 24px rgba(0, 0, 0, 0.35);
+  text-decoration: none !important;
+}
+.cta-card:hover {
+  transform: translateY(-2px);
+}
+.cta-card .cta-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(176, 115, 255, 0.55));
+}
+.cta-card .cta-title { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.2px; }
+.cta-card .cta-sub { opacity: 0.92; font-size: 0.98rem; }
+/* Ensure no underline anywhere inside CTA link */
+.cta-card:link,
+.cta-card:visited,
+.cta-card:hover,
+.cta-card:focus,
+.cta-card:active,
+.cta-card .cta-title,
+.cta-card .cta-sub {
+  text-decoration: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Plus spinner for loading (used on Login) */
+.plus-spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid #198754;
+  border-top-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #198754;
+  font-weight: 700;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
